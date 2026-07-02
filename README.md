@@ -14,14 +14,14 @@ skills directory Claude Code reads.
 **Personal (available in every project):**
 
 ```bash
-git clone https://github.com/<your-user>/application-documentation-skill.git \
+git clone https://github.com/mzsnetworks/application-documentation-skill.git \
   ~/.claude/skills/application-documentation
 ```
 
 **Project-scoped (checked into one repo, shared with your team):**
 
 ```bash
-git clone https://github.com/<your-user>/application-documentation-skill.git \
+git clone https://github.com/mzsnetworks/application-documentation-skill.git \
   .claude/skills/application-documentation
 ```
 
