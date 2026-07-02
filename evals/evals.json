@@ -1,0 +1,41 @@
+{
+  "skill_name": "application-documentation",
+  "evals": [
+    {
+      "id": 0,
+      "name": "document-linkstash-explicit",
+      "prompt": "Document this LinkStash application into a knowledge base under docs/app-info/. The source is in the current directory (package.json, README.md, src/, Dockerfile, .env.example).",
+      "expected_output": "A docs/app-info/ folder with INDEX.md plus the fixed file set. Each file has YAML frontmatter + the 8 template sections, tables, at least one Mermaid diagram, cross-references, and honest TODOs.",
+      "files": ["sample-apps/linkstash"],
+      "assertions": [
+        "An INDEX.md exists at the root of the generated knowledge base",
+        "All 12 required files exist (INDEX + overview, architecture, tech-stack, data-model, features, user-flows, integrations, configuration, deployment, security, glossary)",
+        "Every generated .md file opens with YAML frontmatter (status, source, last-reviewed)",
+        "Content docs follow the 8-section template",
+        "At least one Mermaid diagram appears across the knowledge base",
+        "Documents cross-reference each other via relative .md links",
+        "INDEX.md contains a status table for every document",
+        "Unverifiable facts are placed in TODO sections rather than fabricated",
+        "data-model.md documents the real links and api_keys tables",
+        "Redis is correctly documented as optional with SQLite fallback"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "onboarding-phrasing-implicit",
+      "prompt": "We're bringing on two new engineers next week and they need to understand how this LinkStash service works. Can you write up how the whole system works so they can get up to speed? The code is all in this directory.",
+      "expected_output": "Same structured knowledge base (fixed file set, frontmatter, template sections, Mermaid, cross-refs, TODOs) despite informal phrasing.",
+      "files": ["sample-apps/linkstash"],
+      "assertions": [
+        "An INDEX.md exists at the root of the generated knowledge base",
+        "All 12 required files exist despite the prompt never naming the file set",
+        "Every generated .md file opens with YAML frontmatter (status, source, last-reviewed)",
+        "Content docs follow the 8-section template",
+        "At least one Mermaid diagram appears across the knowledge base",
+        "Documents cross-reference each other via relative .md links",
+        "Output lands in an app-info knowledge base folder",
+        "security.md correctly documents x-api-key auth and open public redirects"
+      ]
+    }
+  ]
+}
