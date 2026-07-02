@@ -4,6 +4,8 @@ A [Claude Code](https://claude.com/claude-code) skill that documents an **existi
 into an AI-consumable knowledge base under `docs/app-info/`, then serves as the single source of
 truth for generating every downstream artifact.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](https://opensource.org/licenses/MIT)
+
 ## Installation
 
 This is a Claude Code skill — a folder containing a `SKILL.md`. Install it by cloning into a
@@ -261,3 +263,16 @@ It is a reusable knowledge base that allows AI systems to consistently
 generate documentation, marketing assets, presentations, diagrams,
 training material, and other deliverables from a single, authoritative
 source of truth.
+
+------------------------------------------------------------------------
+
+# About
+
+Built and maintained by **MZSN Networks**.
+
+- Author: Luis Mazariegos — luis.mazariegos@mzsnetworks.com
+- Web: https://mzsnetworks.com
+
+## License
+
+Released under the [MIT License](LICENSE). © 2026 MZSN Networks.
