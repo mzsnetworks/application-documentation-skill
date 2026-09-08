@@ -1,15 +1,12 @@
 # Application Documentation Skill
 
-A [Claude Code](https://claude.com/claude-code) skill that documents an **existing** application
-into an AI-consumable knowledge base under `docs/app-info/`, then serves as the single source of
-truth for generating every downstream artifact.
+A [Claude Code](https://claude.com/claude-code) skill that documents an **existing** application into an AI-consumable knowledge base under `docs/app-info/`, then serves as the single source of truth for generating every downstream artifact.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 ## Installation
 
-This is a Claude Code skill — a folder containing a `SKILL.md`. Install it by cloning into a
-skills directory Claude Code reads.
+This is a Claude Code skill — a folder containing a `SKILL.md`. Install it by cloning into a skills directory Claude Code reads.
 
 **Personal (available in every project):**
 
@@ -25,9 +22,7 @@ git clone https://github.com/mzsnetworks/application-documentation-skill.git \
   .claude/skills/application-documentation
 ```
 
-Start a new Claude Code session; it picks up the skill automatically. Verify with `/skills`. Claude
-identifies the skill by the `name:` field in `SKILL.md` (`application-documentation`), not the
-folder name, so the directory can be named anything.
+Start a new Claude Code session; it picks up the skill automatically. Verify with `/skills`. Claude identifies the skill by the `name:` field in `SKILL.md` (`application-documentation`), not the folder name, so the directory can be named anything.
 
 ## Usage
 
