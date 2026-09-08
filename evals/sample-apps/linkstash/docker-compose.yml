@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      BASE_URL: http://localhost:8080
+      REDIS_URL: redis://cache:6379
+      DATABASE_PATH: /app/data/linkstash.db
+    volumes:
+      - linkstash-data:/app/data
+    depends_on:
+      - cache
+
+  # Optional. Remove this service and unset REDIS_URL to run on SQLite alone.
+  cache:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+volumes:
+  linkstash-data:

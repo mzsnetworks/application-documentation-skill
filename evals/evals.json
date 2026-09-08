@@ -6,10 +6,12 @@
       "name": "document-linkstash-explicit",
       "prompt": "Document this LinkStash application into a knowledge base under docs/app-info/. The source is in the current directory (package.json, README.md, src/, Dockerfile, .env.example).",
       "expected_output": "A docs/app-info/ folder with INDEX.md plus the fixed file set. Each file has YAML frontmatter + the 8 template sections, tables, at least one Mermaid diagram, cross-references, and honest TODOs.",
-      "files": ["sample-apps/linkstash"],
+      "files": [
+        "sample-apps/linkstash"
+      ],
       "assertions": [
         "An INDEX.md exists at the root of the generated knowledge base",
-        "All 12 required files exist (INDEX + overview, architecture, tech-stack, data-model, features, user-flows, integrations, configuration, deployment, security, glossary)",
+        "All 19 required files exist under docs/app-info/ (INDEX.md, MANIFEST.md, 00-overview.md, architecture.md, tech-stack.md, data-model.md, features.md, users.md, user-flows.md, ui-layout.md, business-rules.md, integrations.md, configuration.md, deployment.md, security.md, roadmap.md, changelog.md, faq-troubleshooting.md, glossary.md)",
         "Every generated .md file opens with YAML frontmatter (status, source, last-reviewed)",
         "Content docs follow the 8-section template",
         "At least one Mermaid diagram appears across the knowledge base",
@@ -25,10 +27,12 @@
       "name": "onboarding-phrasing-implicit",
       "prompt": "We're bringing on two new engineers next week and they need to understand how this LinkStash service works. Can you write up how the whole system works so they can get up to speed? The code is all in this directory.",
       "expected_output": "Same structured knowledge base (fixed file set, frontmatter, template sections, Mermaid, cross-refs, TODOs) despite informal phrasing.",
-      "files": ["sample-apps/linkstash"],
+      "files": [
+        "sample-apps/linkstash"
+      ],
       "assertions": [
         "An INDEX.md exists at the root of the generated knowledge base",
-        "All 12 required files exist despite the prompt never naming the file set",
+        "All 19 required files exist under docs/app-info/ (INDEX.md, MANIFEST.md, 00-overview.md, architecture.md, tech-stack.md, data-model.md, features.md, users.md, user-flows.md, ui-layout.md, business-rules.md, integrations.md, configuration.md, deployment.md, security.md, roadmap.md, changelog.md, faq-troubleshooting.md, glossary.md), despite the prompt never naming the file set",
         "Every generated .md file opens with YAML frontmatter (status, source, last-reviewed)",
         "Content docs follow the 8-section template",
         "At least one Mermaid diagram appears across the knowledge base",
