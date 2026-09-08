@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Chores &middot; Chorewheel{% endblock %}
+
+{% block content %}
+<h1>All chores</h1>
+
+<table class="grid">
+  <thead><tr><th>Chore</th><th>Worth</th><th>This week</th><th></th></tr></thead>
+  <tbody>
+  {% for chore in chores %}
+    {% set assignment = assignments.get(chore.id) %}
+    <tr>
+      <td>
+        <strong>{{ chore.name }}</strong>
+        {% if chore.description %}<p class="muted">{{ chore.description }}</p>{% endif %}
+      </td>
+      <td>{{ chore.weight }}</td>
+      <td>{{ assignment.member_id if assignment else "unassigned" }}</td>
+      <td>
+        {% if assignment and assignment.member_id == current_user.id %}
+        <form method="post" action="{{ url_for('chores.request_swap', assignment_id=assignment.id) }}">
+          <button type="submit" class="secondary">Ask to swap</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

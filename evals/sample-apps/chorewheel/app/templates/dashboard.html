@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Dashboard &middot; Chorewheel{% endblock %}
+
+{% block content %}
+<h1>Week of {{ week_starting }}</h1>
+
+<div class="stats">
+  <div class="stat"><span class="value">{{ total_points }}</span><span class="label">points</span></div>
+  <div class="stat"><span class="value">{{ streak }}</span><span class="label">week streak</span></div>
+</div>
+
+<table class="grid">
+  <thead><tr><th>Chore</th><th>Worth</th><th>Due</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td>{{ row.chore.name }}</td>
+      <td>{{ row.chore.weight }}</td>
+      <td>{{ row.assignment.due_on }}</td>
+      <td>
+        {% if row.completion %}
+          <span class="done">Done{% if row.completion.was_late %} (late){% endif %}</span>
+        {% else %}
+          <span class="open">Open</span>
+        {% endif %}
+      </td>
+      <td>
+        {% if not row.completion %}
+        <form method="post" action="{{ url_for('chores.complete', assignment_id=row.assignment.id) }}">
+          <button type="submit">Mark done</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5" class="empty">Nothing assigned this week. Ask an admin to run the rotation.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

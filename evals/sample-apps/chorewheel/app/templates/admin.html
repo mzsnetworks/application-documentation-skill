@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Admin &middot; Chorewheel{% endblock %}
+
+{% block content %}
+<h1>Household admin</h1>
+
+{% if preview is defined %}
+  <section>
+    <h2>Rotation preview — week of {{ week_starting }}</h2>
+    <table class="grid">
+      <thead><tr><th>Chore</th><th>Assigned to</th><th>Due</th></tr></thead>
+      <tbody>
+      {% for a in preview %}
+        <tr><td>{{ a.chore_id }}</td><td>{{ a.member_id }}</td><td>{{ a.due_on }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <form method="post">
+      <button name="action" value="generate">Regenerate</button>
+      <button name="action" value="lock" class="primary">Lock this week</button>
+    </form>
+  </section>
+{% else %}
+  <section>
+    <h2>Chores</h2>
+    <form method="post" action="{{ url_for('admin.create_chore') }}" class="stack">
+      <input name="name" placeholder="Chore name" required>
+      <input name="description" placeholder="Details (optional)">
+      <input name="weight" type="number" min="1" value="1">
+      <button type="submit" class="primary">Add chore</button>
+    </form>
+    <ul class="list">{% for c in chores %}<li>{{ c.name }} — {{ c.weight }} pts</li>{% endfor %}</ul>
+  </section>
+
+  <section>
+    <h2>Members</h2>
+    <table class="grid">
+      <thead><tr><th>Name</th><th>Role</th><th>Vacation</th></tr></thead>
+      <tbody>
+      {% for m in members %}
+        <tr>
+          <td>{{ m.display_name }}</td>
+          <td>{{ m.role }}</td>
+          <td>
+            <form method="post" action="{{ url_for('admin.set_vacation', member_id=m.id) }}" class="inline">
+              <input name="starts_on" type="date" required>
+              <input name="ends_on" type="date" required>
+              <button type="submit" class="secondary">Set away</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Pending swaps</h2>
+    <ul class="list">
+    {% for s in swaps %}
+      <li>
+        Assignment {{ s.assignment_id }}
+        <form method="post" action="{{ url_for('admin.approve_swap', swap_id=s.id) }}" class="inline">
+          <button type="submit">Approve</button>
+        </form>
+      </li>
+    {% else %}
+      <li class="empty">Nothing pending.</li>
+    {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+{% endblock %}

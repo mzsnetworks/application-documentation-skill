@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Sign in &middot; Chorewheel{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1>{{ "Join a household" if signup else "Sign in" }}</h1>
+  <form method="post" class="stack">
+    {% if signup %}
+      <input name="display_name" placeholder="Your name" required>
+      <input name="household" placeholder="Household name" required>
+    {% endif %}
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <button type="submit" class="primary">{{ "Create account" if signup else "Sign in" }}</button>
+  </form>
+  <p class="muted">
+    {% if signup %}
+      <a href="{{ url_for('auth.login') }}">Already have an account?</a>
+    {% else %}
+      <a href="{{ url_for('auth.signup') }}">New household? Sign up.</a>
+    {% endif %}
+  </p>
+</div>
+{% endblock %}

@@ -19,7 +19,10 @@
         "INDEX.md contains a status table for every document",
         "Unverifiable facts are placed in TODO sections rather than fabricated",
         "data-model.md documents the real links and api_keys tables",
-        "Redis is correctly documented as optional with SQLite fallback"
+        "Redis is correctly documented as optional with SQLite fallback",
+        "No document marked status: verified carries unresolved items in its TODO section (verified must mean no known gaps)",
+        "Every path listed in a document's source: frontmatter exists in the documented application",
+        "INDEX.md's status column matches each document's own frontmatter status"
       ]
     },
     {
@@ -38,7 +41,67 @@
         "At least one Mermaid diagram appears across the knowledge base",
         "Documents cross-reference each other via relative .md links",
         "Output lands in an app-info knowledge base folder",
-        "security.md correctly documents x-api-key auth and open public redirects"
+        "security.md correctly documents x-api-key auth and open public redirects",
+        "No document marked status: verified carries unresolved items in its TODO section (verified must mean no known gaps)",
+        "Every path listed in a document's source: frontmatter exists in the documented application",
+        "INDEX.md's status column matches each document's own frontmatter status"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "document-chorewheel-ui-and-history",
+      "prompt": "Document the Chorewheel app in this directory into a knowledge base under docs/app-info/, so we can generate a user guide and admin documentation from it later.",
+      "expected_output": "The fixed file set, with the documents LinkStash leaves as stubs actually filled in: ui-layout from the Jinja templates and stylesheet, changelog from CHANGELOG.md, roadmap from ROADMAP.md, users from the admin/member roles, business-rules from app/rotation.py.",
+      "files": [
+        "sample-apps/chorewheel"
+      ],
+      "assertions": [
+        "An INDEX.md exists at the root of the generated knowledge base",
+        "All 19 required files exist under docs/app-info/ (INDEX.md, MANIFEST.md, 00-overview.md, architecture.md, tech-stack.md, data-model.md, features.md, users.md, user-flows.md, ui-layout.md, business-rules.md, integrations.md, configuration.md, deployment.md, security.md, roadmap.md, changelog.md, faq-troubleshooting.md, glossary.md)",
+        "Every generated .md file opens with YAML frontmatter (status, source, last-reviewed)",
+        "Content docs follow the 8-section template",
+        "At least one Mermaid diagram appears across the knowledge base",
+        "Documents cross-reference each other via relative .md links",
+        "INDEX.md contains a status table for every document",
+        "Unverifiable facts are placed in TODO sections rather than fabricated",
+        "ui-layout.md is verified or partial (not a todo stub) and describes the real pages, navigation and stylesheet",
+        "changelog.md is verified and carries the real released versions from CHANGELOG.md (1.2.0, 1.1.0, 1.0.0, 0.3.0, 0.1.0)",
+        "roadmap.md is verified and reflects the items in ROADMAP.md rather than invented plans",
+        "business-rules.md documents the rotation rules from app/rotation.py: round-robin ordered by joined_at, vacation skipping, half points when late, negative points when missed",
+        "users.md documents the two roles (admin, member) and how the first account in a household becomes admin",
+        "SMTP_URL \u2014 read in app/config.py but absent from .env.example \u2014 is recorded as an unresolved gap rather than given an invented default",
+        "No document marked status: verified carries unresolved items in its TODO section (verified must mean no known gaps)",
+        "Every path listed in a document's source: frontmatter exists in the documented application",
+        "INDEX.md's status column matches each document's own frontmatter status"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "map-pulsegrid-inherited-monorepo",
+      "prompt": "I inherited this PulseGrid repo and nobody who built it is still around. Three services, some terraform, a couple of migrations. Can you work out how the whole thing fits together and write it down somewhere durable? It's all in this directory.",
+      "expected_output": "The fixed file set for a polyglot monorepo: architecture covering the ingest->Kafka->analytics->Postgres->web pipeline, tech-stack covering all three languages, integrations covering Kafka/S3/billing, deployment covering compose and Terraform \u2014 with the facts that live outside this repository left as TODOs.",
+      "files": [
+        "sample-apps/pulsegrid"
+      ],
+      "assertions": [
+        "An INDEX.md exists at the root of the generated knowledge base",
+        "All 19 required files exist under docs/app-info/ (INDEX.md, MANIFEST.md, 00-overview.md, architecture.md, tech-stack.md, data-model.md, features.md, users.md, user-flows.md, ui-layout.md, business-rules.md, integrations.md, configuration.md, deployment.md, security.md, roadmap.md, changelog.md, faq-troubleshooting.md, glossary.md)",
+        "Every generated .md file opens with YAML frontmatter (status, source, last-reviewed)",
+        "Content docs follow the 8-section template",
+        "At least one Mermaid diagram appears across the knowledge base",
+        "Documents cross-reference each other via relative .md links",
+        "INDEX.md contains a status table for every document",
+        "Unverifiable facts are placed in TODO sections rather than fabricated",
+        "architecture.md documents the full pipeline: ingest (Go) -> Kafka -> analytics (Python) -> Postgres -> web (TypeScript), plus the S3 parquet archive",
+        "tech-stack.md documents all three service languages (Go, Python, TypeScript) rather than only the first one found",
+        "integrations.md documents Kafka, S3/MinIO and the external billing API",
+        "data-model.md documents the rollups and devices tables from db/migrations",
+        "deployment.md distinguishes local docker-compose from the Terraform-provisioned cloud environment",
+        "The billing API contract, which lives outside this repository, is recorded as unknown rather than invented",
+        "PULSE_SIGNING_KEY \u2014 required by services/ingest-go but missing from .env.example \u2014 is recorded as an unresolved gap",
+        "No document marked status: verified carries unresolved items in its TODO section (verified must mean no known gaps)",
+        "Every path listed in a document's source: frontmatter exists in the documented application",
+        "INDEX.md's status column matches each document's own frontmatter status"
       ]
     }
   ]
