@@ -3,8 +3,8 @@
 **Phase:** building
 **Milestone:** 3 of 6 — evals against new fixtures
 **Next action:** Run evals 2 (chorewheel) and 3 (pulsegrid), with-skill + baseline
-**Last updated:** 2026-09-07
-**Last commit:** 2026-09-07
+**Last updated:** 2026-12-12
+**Last commit:** 2026-12-12
 
 ## Milestones
 - [x] 1. Skill drafted — SKILL.md, rules/, template, worked example
@@ -27,5 +27,8 @@ carrying open TODO items. rules/knowledge-base-structure.md defines `partial` as
 or `verified` should be redefined to mean "everything knowable was read" with
 unknowables still listed. evals/grade.py currently enforces the strict reading.
 
-All eval work is on `main`; the stale `evals/linkstash-fixture` branch points at an
-older commit and can be deleted. `main` is 4 commits ahead of `origin/main` — unpushed.
+All eval work is on `main`, pushed to `origin/main` (in sync as of 2026-12-12). The stale
+`evals/linkstash-fixture` branch no longer exists.
+
+2026-12-12: README rewritten with badges, Mermaid diagrams, an Evaluation section and the
+repo layout; CLAUDE.md structure table now lists evals/ and docs/STATUS.md.
